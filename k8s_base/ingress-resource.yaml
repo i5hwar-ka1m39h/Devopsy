@@ -1,0 +1,40 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app1-ingress
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: default-app1-strip@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: dickard.com
+      http:
+        paths:
+          - path: /drone
+            pathType: Prefix
+            backend:
+              service:
+                name: app1-service
+                port:
+                  number: 8080
+
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app2-ingress
+  annotations:
+    traefik.ingress.kubernetes.io/router.middlewares: default-app2-strip@kubernetescrd
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: dickard.com
+      http:
+        paths:
+          - path: /chicken
+            pathType: Prefix
+            backend:
+              service:
+                name: app2-service
+                port:
+                  number: 8080
